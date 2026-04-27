@@ -1,0 +1,49 @@
+project:
+  name: eggshell_counter_volume_density
+  version: "3.1.0"
+  description: "通过顶视图和两个侧视图估算碎蛋壳堆体体积，并用体积密度法反推原鸡蛋数量"
+
+paths:
+  models: models/
+  results: outputs/results/
+
+dataset:
+  image_extensions: [".jpg", ".jpeg", ".png", ".bmp", ".tiff"]
+
+cv:
+  min_fragment_area: 300
+  max_fragment_area_ratio: 0.25
+  white_shell_hsv:
+    lower: [0, 0, 150]
+    upper: [30, 60, 255]
+  brown_shell_hsv:
+    lower: [8, 15, 70]
+    upper: [28, 170, 230]
+  morph_kernel_size: 5
+  morph_iterations_open: 1
+  morph_iterations_close: 3
+
+estimator:
+  reference_egg_volume_ratio: 0.0032
+  shell_volume_density: 0.31
+  min_top_coverage: 0.002
+  min_side_coverage: 0.002
+  min_fragments: 1
+  side_balance_tolerance: 0.45
+  regression_model: models/count_regressor.json
+
+visualization:
+  save_masks: true
+  show_contours: true
+  show_centroids: true
+  show_labels: true
+  font_scale: 0.4
+  group_colors:
+    - [52, 211, 153]
+    - [167, 139, 250]
+    - [251, 146, 60]
+    - [96, 165, 250]
+    - [249, 115, 22]
+    - [244, 114, 182]
+    - [34, 197, 94]
+    - [239, 68, 68]
